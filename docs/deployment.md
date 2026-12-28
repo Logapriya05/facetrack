@@ -1,7 +1,7 @@
 # Deployment
 
 FaceTrack is built and tested for a single machine (a laptop or one small server) with Docker Compose. It has not
-been deployed to a cloud environment.
+been deployed to a cloud environment. For a demo without real data on a free host, see [public-demo.md](public-demo.md).
 
 ## Requirements
 - Docker Engine / Docker Desktop with Compose v2, about 2 GB free RAM for the four containers.

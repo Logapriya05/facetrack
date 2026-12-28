@@ -11,6 +11,9 @@ A full-stack class attendance system. A student takes one camera photo, a small 
 
 [![CI](https://github.com/Logapriya05/facetrack/actions/workflows/ci.yml/badge.svg)](https://github.com/Logapriya05/facetrack/actions/workflows/ci.yml)
 
+**[Try the live demo](https://facetrack-demo.onrender.com)**: choose Student, Teacher or Admin, no account needed. It runs on a free host that
+sleeps when idle, so the first visit can take a few minutes. People and faces are made up. [How the demo is protected](docs/public-demo.md)
+
 ![Demo: a student checks in, an unknown face goes to review, the teacher marks it by hand](docs/screenshots/demo.gif)
 
 *All people and records shown are fictional. The faces are drawn by a script.*
@@ -92,9 +95,9 @@ Without Docker, face enrollment and all settings: [docs/setup.md](docs/setup.md)
 
 | What | How many |
 |---|---|
-| Backend: rules, security, concurrency, against PostgreSQL | 56 |
+| Backend: rules, security, concurrency, against PostgreSQL | 59 |
 | Recognition service | 46 |
-| Browser tests of the main flows | 6 |
+| Browser tests of the main flows and the public demo | 9 |
 | End-to-end checks on the running stack | 18 |
 
 GitHub Actions runs all of them on every pull request, on freshly built Docker images. Only drawn faces are used.
@@ -105,7 +108,8 @@ GitHub Actions runs all of them on every pull request, on freshly built Docker i
   known person's photo from another day often goes to manual review: only 28% were accepted automatically in the public-face test. See
   [docs/evaluation.md](docs/evaluation.md).
 - **No liveness check.** A printed photo held to the camera can pass, so use it with a teacher in the room.
-- **Not deployed.** It is built and tested for one machine; HTTPS and hosting are not included.
+- **Only a demo is online.** It holds made-up data and resets itself. The full app is built and tested for one machine; a production
+  deployment is not included.
 
 The full list is in [docs/known-limitations.md](docs/known-limitations.md).
 
@@ -117,4 +121,4 @@ The full list is in [docs/known-limitations.md](docs/known-limitations.md).
 | `recognition-service/` | FastAPI service, evaluation scripts |
 | `frontend/` | React application, browser tests |
 | `dataset.py`, `trainer.py`, `recognizer.py` | the original webcam scripts this project grew from ([docs](docs/python-pipeline.md)) |
-| `docs/` | [architecture](docs/architecture.md), [API examples](docs/api-examples.md), [service contract](docs/internal-contract.md), [privacy](docs/privacy.md), [deployment](docs/deployment.md), [demo script](docs/demo.md) |
+| `docs/` | [architecture](docs/architecture.md), [API examples](docs/api-examples.md), [service contract](docs/internal-contract.md), [privacy](docs/privacy.md), [deployment](docs/deployment.md), [public demo](docs/public-demo.md), [demo script](docs/demo.md) |

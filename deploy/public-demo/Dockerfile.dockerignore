@@ -1,0 +1,15 @@
+*
+!backend/pom.xml
+!backend/src
+backend/src/test
+!frontend
+frontend/node_modules
+frontend/dist
+frontend/test-results
+frontend/e2e*
+!recognition-service/requirements.txt
+!recognition-service/app
+!recognition-service/build_public_demo.py
+**/__pycache__
+!deploy/public-demo/nginx.conf
+!deploy/public-demo/start.sh

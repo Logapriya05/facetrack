@@ -52,6 +52,29 @@ jobs:
       - run: npm ci
       - run: npm run build
 
+  # The public demo in one container, with the memory of the free host.
+  public-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f deploy/public-demo/Dockerfile -t facetrack-demo .
+      - name: Start with 512 MB
+        run: |
+          docker run -d --name demo --memory 512m --memory-swap 512m -p 9000:10000 facetrack-demo
+          for i in $(seq 1 60); do curl -fs localhost:9000/ready && break; sleep 3; done
+          curl -fs localhost:9000/ready
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - name: Visit it in a browser
+        working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          PUBLIC_DEMO=true BASE_URL=http://localhost:9000 npm run e2e
+      - name: Logs on failure
+        if: failure()
+        run: docker logs --tail 200 demo
+
   # Clean online build of all four images, then the end-to-end smoke test against the running stack.
   # Faces are drawn by a script (no real people): the smoke test enrolls one, retrains and checks in with it.
   docker-compose:

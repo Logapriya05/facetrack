@@ -62,6 +62,14 @@ main { max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem; display: flex; f
   .login-brand img { width: 220px; }
 }
 
+.demo-sign-in { width: min(400px, 92%); padding: 1.75rem; display: flex; flex-direction: column; gap: .9rem; border-top: 3px solid var(--brand); }
+.demo-sign-in h1, .demo-sign-in p { margin: 0; }
+.demo-sign-in button { text-align: left; padding: .7rem 1rem; }
+.demo-banner { margin: 0; padding: .4rem 1rem; text-align: center; font-size: .85rem; background: var(--tint); color: var(--navy); }
+.sample-photos { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .5rem; }
+.sample-photos button { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: .5rem; font-size: .85rem; }
+.sample-photos img { display: block; height: 120px; border-radius: 6px; }
+
 .row { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
 .spread { justify-content: space-between; }
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }

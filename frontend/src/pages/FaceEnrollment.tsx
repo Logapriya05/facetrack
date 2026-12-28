@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, fmt } from "../api";
+import { PUBLIC_DEMO } from "../components/PublicDemo";
 import { Async, Badge, Card } from "../components/Ui";
 import { errorText, useLoad } from "../hooks";
 
@@ -113,7 +114,10 @@ export function FaceEnrollment() {
           {error && <div className="alert error" role="alert">{error}</div>}
           {deleted && s.status === "DELETED" && <div className="alert ok" role="status">{deleted}</div>}
 
-          {s.status !== "ACTIVE" ? (
+          {PUBLIC_DEMO ? (
+            <p className="muted">Face registration is switched off in the public demo, so that nobody's real face is collected.
+              In the full app, the admin records the student's consent here, takes the samples with the camera and can delete them again.</p>
+          ) : s.status !== "ACTIVE" ? (
             <div className="capture">
               <label className="inline">
                 <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />

@@ -15,6 +15,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 
+import com.facetrack.common.PublicDemo;
 import com.facetrack.session.AttendanceSession;
 import com.facetrack.session.AttendanceSessionRepository;
 
@@ -32,11 +33,13 @@ class DemoLiveSession {
     private final AttendanceSessionRepository sessions;
     private final JdbcTemplate jdbc;
     private final Clock clock;
+    private final PublicDemo publicDemo;
 
-    DemoLiveSession(AttendanceSessionRepository sessions, JdbcTemplate jdbc, Clock clock) {
+    DemoLiveSession(AttendanceSessionRepository sessions, JdbcTemplate jdbc, Clock clock, PublicDemo publicDemo) {
         this.sessions = sessions;
         this.jdbc = jdbc;
         this.clock = clock;
+        this.publicDemo = publicDemo;
     }
 
     /** A restart always gives an open session, even if the last one was closed by hand. */
@@ -45,10 +48,14 @@ class DemoLiveSession {
         openUnless("status = 'OPEN' AND starts_at <= ? AND ends_at > ?");
     }
 
-    /** Replaces an expired session. One closed by hand stays closed until its planned end, so "Close session" can be shown. */
+    /**
+     * Replaces an expired session. One closed by hand stays closed until its planned end, so "Close session" can be shown.
+     * In the public demo it is replaced within a minute, or one visitor could end check-in for all the others.
+     */
     @Scheduled(initialDelay = 60_000, fixedDelay = 60_000)
     void renew() {
-        openUnless("starts_at <= ? AND ends_at > ?");
+        if (publicDemo.enabled()) onStart();
+        else openUnless("starts_at <= ? AND ends_at > ?");
     }
 
     private void openUnless(String condition) {

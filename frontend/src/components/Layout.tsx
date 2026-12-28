@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
 import logoMark from "../assets/logo-mark.webp";
 import { useAuth } from "../auth";
+import { DemoBanner, PUBLIC_DEMO } from "./PublicDemo";
 
 const NAV = {
   STUDENT: [["/", "Check in"], ["/my-attendance", "My attendance"]],
@@ -25,9 +26,10 @@ export function Layout() {
           ))}
         </nav>
         <span className="who">{me.displayName} · {me.role.toLowerCase()}</span>
-        <Link to="/account">Password</Link>
+        {!PUBLIC_DEMO && <Link to="/account">Password</Link>}
         <button className="link" onClick={logout}>Sign out</button>
       </header>
+      {PUBLIC_DEMO && <DemoBanner />}
       <main><Outlet /></main>
     </div>
   );

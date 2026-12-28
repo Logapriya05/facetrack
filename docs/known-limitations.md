@@ -25,7 +25,7 @@
 - Lighting, pose and camera effects were measured only with computer-generated faces and simulated changes
   ([evaluation.md](evaluation.md), part C), not with real people in a classroom.
 - Attendance records are to be kept for one year after the term ends, but deleting them after that is not built yet.
-- Testcontainers-based tests (CI uses a PostgreSQL service container instead), cloud deployment, accessibility review.
+- Testcontainers-based tests (CI uses a PostgreSQL service container instead), production cloud deployment (only the [public demo](public-demo.md) is online), accessibility review.
 - Docker Compose was run on a Windows laptop (Docker Desktop): all four services started, the smoke test passed 12/12 against it, login and deep links worked through nginx, and enrollment, retraining and check-in worked inside the containers. The images were built offline from local pip, Maven and npm caches because downloads inside Docker stalled on that network; a clean online build and smoke test now run in CI (`.github/workflows/ci.yml`); see the PR checks for the latest result.
 - Late-arrival policy (only PRESENT/ABSENT exist).
 

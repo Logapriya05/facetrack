@@ -1,0 +1,11 @@
+# Public demo on Render's free plan. How it works and what visitors can do: docs/public-demo.md
+services:
+  - type: web
+    name: facetrack-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/public-demo/Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    autoDeployTrigger: "off"   # deploy by hand, so an ordinary commit does not restart the demo
