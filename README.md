@@ -7,13 +7,16 @@ A full-stack class attendance system. A student takes one camera photo, a small 
 
 **Java 21 · Spring Boot 3.5 · Spring Security (JWT) · PostgreSQL · Flyway · Python · FastAPI · OpenCV · React · TypeScript · Docker · GitHub Actions**
 
-| Student check-in | Teacher's session page |
-|---|---|
-| ![Student check-in with the camera](docs/screenshots/student-checkin.png) | ![Session page with review queue and roster](docs/screenshots/faculty-session.png) |
-| **Class report** | **Face enrollment with consent** |
-| ![Class attendance report](docs/screenshots/class-report.png) | ![Face enrollment page](docs/screenshots/face-enrollment.png) |
+**Status: completed** (December 2026). All planned features work and are covered by automated tests.
 
-*All people and records shown are fictional. The face is drawn by a script.*
+[![CI](https://github.com/Logapriya05/facetrack/actions/workflows/ci.yml/badge.svg)](https://github.com/Logapriya05/facetrack/actions/workflows/ci.yml)
+
+![Demo: a student checks in, an unknown face goes to review, the teacher marks it by hand](docs/screenshots/demo.gif)
+
+*All people and records shown are fictional. The faces are drawn by a script.*
+
+**Contents:** [Problem](#the-problem-it-solves) · [Features](#features) · [Screenshots](#screenshots) · [How it works](#how-it-works) ·
+[Engineering decisions](#engineering-decisions-worth-a-look) · [Quick start](#quick-start) · [Tests](#tests) · [Limits](#honest-limits) · [Repository](#repository)
 
 ## The problem it solves
 
@@ -21,6 +24,30 @@ Face matching is a guess with a distance score, and a wrong guess marks the wron
 attendance. The backend accepts a match only if **all** of these hold: the session is open, the answer came from the active model
 version, the distance is within that version's limit, the student has given consent, is enrolled in the class, and is the person who
 signed in. A failure or timeout of the recognition service also leads to manual review, never to a mark.
+
+## Features
+
+| Role | Can do |
+|---|---|
+| Student | check in with the camera, see their own attendance |
+| Faculty | open and close sessions, run a class kiosk, settle the review queue, mark or correct by hand with a reason, export reports as CSV |
+| Admin | manage people and classes, record consent, capture faces, retrain the model with one click, read the audit log |
+
+- Photos without a face, with several faces, or too dark, blurry or small are refused with a reason.
+- Check-in photos are never stored. Enrolled face samples can be encrypted.
+- Sign-in with JWT, a limit on wrong passwords, and access that ends at once when an account is deactivated.
+
+## Screenshots
+
+| Sign-in | Student check-in |
+|---|---|
+| ![Sign-in page](docs/screenshots/login.png) | ![Student check-in with the camera](docs/screenshots/student-checkin.png) |
+| **Student's own attendance** | **Teacher's session page** |
+| ![Student attendance history](docs/screenshots/my-attendance.png) | ![Session page with review queue and roster](docs/screenshots/faculty-session.png) |
+| **Class report** | **Face enrollment with consent** |
+| ![Class attendance report](docs/screenshots/class-report.png) | ![Face enrollment page](docs/screenshots/face-enrollment.png) |
+| **Courses and classes** | |
+| ![Admin page for courses and classes](docs/screenshots/admin-classes.png) | |
 
 ## How it works
 
@@ -31,12 +58,6 @@ flowchart LR
     J -- "photo + service token" --> P["FastAPI recognition service<br/>face detection, quality checks, LBPH"]
     P --> M[("model and face crops")]
 ```
-
-| Role | Can do |
-|---|---|
-| Student | check in with the camera, see their own attendance |
-| Faculty | open and close sessions, run a class kiosk, settle the review queue, mark or correct by hand with a reason, export reports |
-| Admin | manage people and classes, record consent, capture faces, retrain the model, read the audit log |
 
 ## Engineering decisions worth a look
 
