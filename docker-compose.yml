@@ -1,0 +1,56 @@
+# Minimal stack for an 8 GB laptop. Values come from .env (copy .env.example).
+# The recognition service is NOT published to the host: only the backend can reach it.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: facetrack
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    ports: ["127.0.0.1:${DB_PORT:-5432}:5432"]   # this computer only, not the network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d facetrack"]
+      interval: 5s
+      retries: 10
+
+  recognition:
+    build: ./recognition-service
+    environment:
+      RECOGNITION_SERVICE_TOKEN: ${RECOGNITION_SERVICE_TOKEN}
+      MODEL_VERSION: ${MODEL_VERSION}
+      DATASET_DIR: /dataset
+      FACE_DATA_KEY: ${FACE_DATA_KEY:-}
+    volumes:
+      # Writable: "Retrain model" in the dashboard rewrites trainer.yml / label_codes.json / model_meta.json
+      - ./trainer:/models
+      # Face samples captured in the dashboard, same layout as dataset.py (dataset/<code>_<name>/)
+      - ./dataset:/dataset
+    expose: ["8000"]
+
+  backend:
+    build: ./backend
+    depends_on:
+      db: { condition: service_healthy }
+      recognition: { condition: service_started }
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/facetrack
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      RECOGNITION_BASE_URL: http://recognition:8000
+      RECOGNITION_SERVICE_TOKEN: ${RECOGNITION_SERVICE_TOKEN}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
+      LOGGING_STRUCTURED_FORMAT_CONSOLE: logstash   # one JSON object per line, with requestId
+      CORS_ALLOWED_ORIGINS: http://localhost:5173,http://localhost:3000
+    ports: ["127.0.0.1:${BACKEND_PORT:-8080}:8080"]   # the website reaches it inside Docker
+
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["${FRONTEND_PORT:-3000}:80"]
+
+volumes:
+  dbdata:

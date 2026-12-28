@@ -1,0 +1,5 @@
+# Extra settings for SPRING_PROFILES_ACTIVE=demo. Demos use ready-made photos and repeat check-ins many times.
+facetrack:
+  recognition:
+    student-photo-upload: true
+    max-attempts-per-session: 100

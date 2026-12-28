@@ -1,0 +1,4 @@
+# For the original webcam scripts (dataset.py, trainer.py, recognizer.py). Python 3.10.
+# opencv-contrib-python, not plain opencv-python: LBPH (cv2.face) is only in the contrib build.
+opencv-contrib-python==4.10.0.84
+numpy==2.2.6

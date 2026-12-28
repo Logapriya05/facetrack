@@ -1,0 +1,34 @@
+# Python virtual environment
+venv/
+
+# Training data & face datasets
+dataset/
+eval/
+trainer/
+
+# Attendance logs
+attendance.csv
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE/editor files
+.vscode/
+.idea/
+
+# Local secrets
+.env
+
+# Build outputs
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+.pytest_cache/
+*.tsbuildinfo
+
+# Demo copy (face samples, model, check-in photos)
+/demo/
+venv310/

@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/facetrack_test}
+    username: ${TEST_DB_USER:facetrack}
+    password: ${TEST_DB_PASSWORD:facetrack}
+facetrack:
+  jwt:
+    secret: test-secret-test-secret-test-secret-0123456789
+  recognition:
+    service-token: test-token
+    connect-timeout: PT1S
+    read-timeout: PT1S

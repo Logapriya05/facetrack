@@ -1,0 +1,10 @@
+# Python 3.10 (same as the original scripts). cv2.face (LBPH) needs the contrib build.
+opencv-contrib-python-headless==4.10.0.84
+numpy==2.2.6
+# Newest releases that still support Python 3.10. Check with: pip-audit -r requirements.txt
+fastapi==0.162.5
+starlette==1.7.0
+uvicorn==0.54.0
+python-multipart==0.0.32
+# Optional encryption of face data on disk (app/face_crypto.py)
+cryptography==51.0.1
