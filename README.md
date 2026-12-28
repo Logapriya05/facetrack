@@ -7,7 +7,7 @@ A full-stack class attendance system. A student takes one camera photo, a small 
 
 **Java 21 · Spring Boot 3.5 · Spring Security (JWT) · PostgreSQL · Flyway · Python · FastAPI · OpenCV · React · TypeScript · Docker · GitHub Actions**
 
-**Status: completed** (December 2026). All planned features work and are covered by automated tests.
+**Status: completed** (December 2026). The features below are finished, and the main flows are covered by automated tests.
 
 [![CI](https://github.com/Logapriya05/facetrack/actions/workflows/ci.yml/badge.svg)](https://github.com/Logapriya05/facetrack/actions/workflows/ci.yml)
 
