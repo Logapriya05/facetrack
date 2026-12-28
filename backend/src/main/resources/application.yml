@@ -64,6 +64,10 @@ facetrack:
     presenter-code: ${DEMO_PRESENTER_CODE:}
     presenter-name: ${DEMO_PRESENTER_NAME:}
     presenter-email: ${DEMO_PRESENTER_EMAIL:}
+  # A copy that anyone may open: see deploy/public-demo and PublicDemo.java. Needs SPRING_PROFILES_ACTIVE=demo.
+  public-demo:
+    enabled: ${PUBLIC_DEMO:false}
+    photos: ${PUBLIC_DEMO_PHOTOS:}
   recognition:
     base-url: ${RECOGNITION_BASE_URL:http://localhost:8000}
     service-token: ${RECOGNITION_SERVICE_TOKEN:}

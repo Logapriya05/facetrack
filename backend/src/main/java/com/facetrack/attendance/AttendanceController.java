@@ -10,6 +10,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.facetrack.attendance.AttendanceDtos.*;
 import com.facetrack.auth.AuthUser;
+import com.facetrack.common.PublicDemo;
 
 import jakarta.validation.Valid;
 
@@ -17,21 +18,29 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/v1/attendance-sessions/{sessionId}")
 public class AttendanceController {
     private final AttendanceService attendance;
+    private final PublicDemo demo;
 
-    public AttendanceController(AttendanceService attendance) { this.attendance = attendance; }
+    public AttendanceController(AttendanceService attendance, PublicDemo demo) {
+        this.attendance = attendance;
+        this.demo = demo;
+    }
 
     /** Authenticated capture: the image is processed in memory and never stored. source: "camera" or "upload". */
     @PostMapping(value = "/recognition-check", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public AttendanceDecisionResponse recognitionCheck(@PathVariable Long sessionId, @RequestPart("image") MultipartFile image,
                                                        @RequestParam(defaultValue = "upload") String source,
                                                        Authentication auth) throws IOException {
-        return attendance.recognitionCheck(sessionId, image.getBytes(), image.getContentType(), "camera".equals(source), AuthUser.from(auth));
+        byte[] photo = image.getBytes();
+        demo.requireSamplePhoto(photo);
+        return attendance.recognitionCheck(sessionId, photo, image.getContentType(), "camera".equals(source), AuthUser.from(auth));
     }
 
     @PostMapping("/manual-attendance")
     public AttendanceDecisionResponse manual(@PathVariable Long sessionId, @Valid @RequestBody ManualAttendanceRequest req,
                                              Authentication auth) {
-        return attendance.manual(sessionId, req, AuthUser.from(auth));
+        ManualAttendanceRequest shown = new ManualAttendanceRequest(req.studentId(), req.status(),
+                demo.text(req.reason(), "Marked by a demo visitor"), req.recognitionResultId());
+        return attendance.manual(sessionId, shown, AuthUser.from(auth));
     }
 
     /** Takes an entry out of the review queue without marking anyone. The attempt stays stored. */

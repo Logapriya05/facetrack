@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.facetrack.auth.AuthUser;
 import com.facetrack.common.Paging;
+import com.facetrack.common.PublicDemo;
 import com.facetrack.session.SessionDtos.CreateSessionRequest;
 import com.facetrack.session.SessionDtos.SessionResponse;
 
@@ -18,13 +19,19 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/v1/attendance-sessions")
 public class SessionController {
     private final SessionService sessions;
+    private final PublicDemo demo;
 
-    public SessionController(SessionService sessions) { this.sessions = sessions; }
+    public SessionController(SessionService sessions, PublicDemo demo) {
+        this.sessions = sessions;
+        this.demo = demo;
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public SessionResponse create(@Valid @RequestBody CreateSessionRequest req, Authentication auth) {
-        return sessions.create(req, AuthUser.from(auth));
+        CreateSessionRequest shown = new CreateSessionRequest(req.classSectionId(), demo.text(req.title(), "Visitor session"),
+                req.startsAt(), req.endsAt());
+        return sessions.create(shown, AuthUser.from(auth));
     }
 
     @GetMapping

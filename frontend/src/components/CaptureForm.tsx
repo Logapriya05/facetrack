@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { api, type DecisionResponse } from "../api";
 import { useAuth } from "../auth";
 import { errorText } from "../hooks";
+import { PUBLIC_DEMO, SamplePhotos } from "./PublicDemo";
 import { Badge } from "./Ui";
 
 /**
@@ -68,6 +69,7 @@ export function CaptureForm({ sessionId, onDone }: { sessionId: number; onDone?:
 
   return (
     <div className="capture">
+      {PUBLIC_DEMO ? <SamplePhotos busy={busy} onPick={(photo) => submit(photo, "upload")} /> : <>
       <p className="muted small">Starting the camera asks your browser for permission. One photo is sent to suggest who is in it, and it is not stored. You do not have to use face recognition: faculty can always mark you manually.</p>
       {uploadAllowed && <div className="tabs">
         <button className={mode === "camera" ? "active" : ""} onClick={() => setMode("camera")}>Camera</button>
@@ -92,6 +94,7 @@ export function CaptureForm({ sessionId, onDone }: { sessionId: number; onDone?:
                  onChange={(e) => { const f = e.target.files?.[0]; if (f) submit(f, "upload"); e.target.value = ""; }} />
         </label>
       )}
+      </>}
       {error && <div className="alert error" role="alert">{error}</div>}
       {result && (
         <div className={`alert ${result.decision === "MARKED" || result.decision === "ALREADY_RECORDED" ? "ok" : "warn"}`} role="status">
